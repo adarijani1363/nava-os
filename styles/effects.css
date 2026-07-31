@@ -1,0 +1,56 @@
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, var(--nava-cyan) 50%, var(--nava-blue) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-surface {
+  background: var(--nava-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--nava-glass-border);
+}
+
+.glass-card {
+  background: var(--nava-glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--nava-glass-border);
+}
+
+.glow-cyan {
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.glow-blue {
+  box-shadow: var(--shadow-glow-blue);
+}
+
+.nava-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.nava-hover-lift {
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.nava-hover-lift:hover {
+  transform: translateY(-2px);
+}
+
+.nava-hover-glow:hover {
+  border-color: var(--nava-border-strong);
+}
+
+.nava-loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--nava-glass) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    var(--nava-glass) 100%
+  );
+  background-size: 200% 100%;
+  animation: nava-shimmer 2s ease-in-out infinite;
+}
