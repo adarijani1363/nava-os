@@ -20,7 +20,7 @@ const navigation = [
   },
   {
     label: "Settings",
-    href: "/setting",
+    href: "/settings",
   },
 ];
 
