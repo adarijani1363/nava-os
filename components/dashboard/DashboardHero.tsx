@@ -6,6 +6,7 @@ export function DashboardHero() {
 
       {/* Glow */}
       <div className="absolute -top-24 -right-24 h-64 w-64 rounded-full bg-cyan-400/20 blur-[100px]" />
+      <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-blue-500/10 blur-[120px]" />
 
       <div className="relative z-10 flex flex-col gap-6">
 
@@ -31,18 +32,19 @@ export function DashboardHero() {
 
         <div>
           <h1 className="text-3xl md:text-5xl font-semibold tracking-tight">
-            Welcome back,
-            <span className="gradient-text">
-              {" "}Investor
-            </span>
+           Good Evening,
+
+<span className="gradient-text">
+  NAVA Intelligence
+</span> 
+            
           </h1>
 
           <p className="mt-4 max-w-xl text-sm md:text-base text-foreground/50">
-            Real-time market intelligence powered by artificial intelligence.
-            Monitor markets, analyze risks and optimize your portfolio.
+            AI monitors every market in real time,
+detects opportunities and protects your capital.
           </p>
         </div>
-
 
         <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-4 w-fit">
 
@@ -52,6 +54,7 @@ export function DashboardHero() {
           />
 
           <div>
+
             <p className="text-xs uppercase tracking-widest text-foreground/40">
               System Status
             </p>
@@ -59,6 +62,11 @@ export function DashboardHero() {
             <p className="text-sm text-green-400">
               AI Engine Online
             </p>
+
+            <p className="mt-1 text-xs text-foreground/40">
+              Monitoring 147 Assets • Confidence 94%
+            </p>
+
           </div>
 
         </div>
