@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --experimental-strip-types --experimental-loader ./tests/ts-loader.mjs --test tests/decision-flow.test.ts tests/financial-domain.test.ts tests/unified-decision.test.ts tests/data-provider.test.ts"
   },
   "dependencies": {
     "framer-motion": "^12.43.0",

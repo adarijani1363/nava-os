@@ -1,52 +1,30 @@
+"use client";
+
 import {
   Wallet,
   TrendingUp,
   Brain,
   ShieldCheck,
 } from "lucide-react";
-
-
-const stats = [
-  {
-    title: "Portfolio Value",
-    value: "$248,320",
-    change: "+12.8%",
-    icon: Wallet,
-    color: "text-cyan-400",
-    bg: "bg-cyan-400/10",
-    glow: "bg-cyan-400/30",
-  },
-  {
-    title: "Market Status",
-    value: "Bullish",
-    change: "+3.4%",
-    icon: TrendingUp,
-    color: "text-green-400",
-    bg: "bg-green-400/10",
-    glow: "bg-green-400/30",
-  },
-  {
-    title: "AI Confidence",
-    value: "98%",
-    change: "High Accuracy",
-    icon: Brain,
-    color: "text-purple-400",
-    bg: "bg-purple-400/10",
-    glow: "bg-purple-400/30",
-  },
-  {
-    title: "Risk Level",
-    value: "Low",
-    change: "Protected",
-    icon: ShieldCheck,
-    color: "text-blue-400",
-    bg: "bg-blue-400/10",
-    glow: "bg-blue-400/30",
-  },
-];
+import { DEVELOPMENT_DASHBOARD_PRESENTATION, getMarketSnapshot, getPortfolioSnapshot } from "@/lib/data/dashboardData";
+import { useDashboardData } from "./DashboardDataContext";
 
 
 export function DashboardStats() {
+  const data = useDashboardData();
+  const portfolio = data?.portfolio ?? getPortfolioSnapshot();
+  const market = data?.market ?? getMarketSnapshot();
+  const confidence = data?.decision.confidence ?? DEVELOPMENT_DASHBOARD_PRESENTATION.confidence;
+  const riskProfile = data?.decision.riskProfile ?? DEVELOPMENT_DASHBOARD_PRESENTATION.riskProfile;
+  const portfolioValue = data
+    ? `IRR ${data.profile.capital.toLocaleString()}`
+    : `$${portfolio.totalBalance.toLocaleString()}`;
+  const stats = [
+    { title: "Portfolio Value", value: portfolioValue, change: data ? "User profile capital" : portfolio.sourceLabel, icon: Wallet, color: "text-cyan-400", bg: "bg-cyan-400/10", glow: "bg-cyan-400/30" },
+    { title: "Market Status", value: market.sentiment.replace(" Momentum", ""), change: market.sourceLabel, icon: TrendingUp, color: "text-green-400", bg: "bg-green-400/10", glow: "bg-green-400/30" },
+    { title: "AI Confidence", value: `${confidence}%`, change: "Decision confidence", icon: Brain, color: "text-purple-400", bg: "bg-purple-400/10", glow: "bg-purple-400/30" },
+    { title: "Risk Level", value: riskProfile[0].toUpperCase() + riskProfile.slice(1), change: data?.decision.riskAnalysis.reason ?? "Development data", icon: ShieldCheck, color: "text-blue-400", bg: "bg-blue-400/10", glow: "bg-blue-400/30" },
+  ];
 
   return (
 

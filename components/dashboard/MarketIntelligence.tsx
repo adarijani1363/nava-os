@@ -5,9 +5,13 @@ import {
   TrendingDown,
   Activity,
 } from "lucide-react";
-import { marketData } from "@/lib/mock/marketData";
+import { getMarketSnapshot } from "@/lib/data/dashboardData";
+import { useDashboardData } from "./DashboardDataContext";
 
 export function MarketIntelligence() {
+  const dashboardData = useDashboardData();
+  const market = dashboardData?.market ?? getMarketSnapshot();
+  const marketData = market.instruments;
   return (
     <section className="glass-card rounded-3xl p-6">
 
@@ -109,11 +113,11 @@ export function MarketIntelligence() {
         </p>
 
         <h3 className="mt-2 text-lg font-semibold">
-          Bullish Momentum
+          {market.sentiment}
         </h3>
 
         <p className="mt-2 text-sm text-foreground/60">
-          Market conditions remain positive based on current indicators.
+          {market.moodDescription} {market.sourceLabel}.
         </p>
 
       </div>

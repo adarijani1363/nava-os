@@ -8,7 +8,8 @@ import {
   Tooltip,
 } from "recharts";
 
-import { portfolioData } from "@/lib/mock/portfolio";
+import { getPortfolioSnapshot } from "@/lib/data/dashboardData";
+import { useDashboardData } from "./DashboardDataContext";
 
 
 const COLORS = [
@@ -21,7 +22,8 @@ const COLORS = [
 
 
 export function PortfolioAllocation() {
-
+  const dashboardData = useDashboardData();
+  const portfolioData = dashboardData?.portfolio ?? getPortfolioSnapshot();
   const data = portfolioData.assets.map((asset) => ({
     name: asset.title,
     value: asset.percent,

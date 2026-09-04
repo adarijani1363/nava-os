@@ -51,7 +51,7 @@ export function Button({
         "tracking-wide transition-all duration-300 ease-out",
         "cursor-pointer nava-focus-ring",
         "disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none",
-        variantStyles[variant],
+        ...variantStyles[variant],
         sizeStyles[size],
         fullWidth && "w-full",
         className

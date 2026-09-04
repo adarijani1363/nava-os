@@ -1,7 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 import { DashboardHero } from "@/components/dashboard/DashboardHero";
 import { DashboardDailyBrief } from "@/components/dashboard/DashboardDailyBrief";
 import { DashboardStats } from "@/components/dashboard/DashboardStats";

@@ -1,6 +1,15 @@
+"use client";
+
 import { Sparkles, Activity } from "lucide-react";
+import { DEVELOPMENT_DASHBOARD_PRESENTATION, getMarketSnapshot } from "@/lib/data/dashboardData";
+import { useDashboardData } from "./DashboardDataContext";
 
 export function DashboardHero() {
+  const data = useDashboardData();
+  const confidence = data?.decision.confidence ?? DEVELOPMENT_DASHBOARD_PRESENTATION.confidence;
+  const market = data?.market ?? getMarketSnapshot();
+  const monitoredAssets = market.monitoredAssets;
+  const displayName = data?.profile.name || "NAVA Intelligence";
   return (
     <section className="relative overflow-hidden rounded-3xl glass-card p-8 md:p-10">
 
@@ -35,14 +44,14 @@ export function DashboardHero() {
            Good Evening,
 
 <span className="gradient-text">
-  NAVA Intelligence
+  {displayName}
 </span> 
             
           </h1>
 
           <p className="mt-4 max-w-xl text-sm md:text-base text-foreground/50">
-            AI monitors every market in real time,
-detects opportunities and protects your capital.
+            AI analyzes the configured market snapshot,
+detects opportunities and evaluates risk to your capital.
           </p>
         </div>
 
@@ -64,7 +73,7 @@ detects opportunities and protects your capital.
             </p>
 
             <p className="mt-1 text-xs text-foreground/40">
-              Monitoring 147 Assets • Confidence 94%
+              Monitoring {monitoredAssets} Assets • Confidence {confidence}% • {market.sourceLabel}
             </p>
 
           </div>

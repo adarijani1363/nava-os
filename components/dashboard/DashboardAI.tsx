@@ -9,44 +9,24 @@ import {
 
 import { motion, animate } from "framer-motion";
 import {useState } from "react";
-
-
-const insights = [
-  {
-    title: "Market Sentiment",
-    value: "Bullish",
-    description: "Positive market momentum detected",
-    icon: Activity,
-    color: "text-green-400",
-  },
-  {
-    title: "AI Confidence",
-    value: "96%",
-    description: "High prediction accuracy",
-    icon: Brain,
-    color: "text-cyan-400",
-  },
-  {
-    title: "Risk Analysis",
-    value: "Low",
-    description: "Portfolio risk is controlled",
-    icon: ShieldCheck,
-    color: "text-blue-400",
-  },
-  {
-    title: "AI Signal",
-    value: "BUY",
-    description: "Strong opportunity detected",
-    icon: Sparkles,
-    color: "text-purple-400",
-  },
-];
+import { DEVELOPMENT_DASHBOARD_PRESENTATION, getMarketSnapshot } from "@/lib/data/dashboardData";
+import { useDashboardData } from "./DashboardDataContext";
 
 
 export function DashboardAI() {
-
+  const data = useDashboardData();
+  const targetConfidence = data?.decision.confidence ?? DEVELOPMENT_DASHBOARD_PRESENTATION.confidence;
+  const sentiment = data?.market.sentiment ?? getMarketSnapshot().sentiment;
+  const riskProfile = data?.decision.riskProfile ?? DEVELOPMENT_DASHBOARD_PRESENTATION.riskProfile;
+  const action = data?.decision.action ?? DEVELOPMENT_DASHBOARD_PRESENTATION.action;
   const [confidence, setConfidence] = useState(0);
   const [started, setStarted] = useState(false);
+  const insights = [
+    { title: "Market Sentiment", value: sentiment.replace(" Momentum", ""), description: "Development market snapshot", icon: Activity, color: "text-green-400" },
+    { title: "AI Confidence", value: `${targetConfidence}%`, description: "Current decision confidence", icon: Brain, color: "text-cyan-400" },
+    { title: "Risk Analysis", value: riskProfile[0].toUpperCase() + riskProfile.slice(1), description: data?.decision.riskAnalysis.reason ?? "Development data", icon: ShieldCheck, color: "text-blue-400" },
+    { title: "AI Signal", value: action, description: data?.decision.reason ?? "Development decision placeholder", icon: Sparkles, color: "text-purple-400" },
+  ];
 
 
 
@@ -91,7 +71,7 @@ return (
 
     setStarted(true);
 
-    animate(0, 96, {
+    animate(0, targetConfidence, {
       duration: 2.5,
 
       onUpdate(value) {

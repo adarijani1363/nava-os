@@ -9,7 +9,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-import { portfolioData } from "@/lib/mock/portfolio";
+import { getPortfolioSnapshot } from "@/lib/data/dashboardData";
+import { useDashboardData } from "./DashboardDataContext";
 
 const iconMap = {
   Cash: Wallet,
@@ -36,6 +37,11 @@ const barMap = {
 };
 
 export function PortfolioSummary() {
+  const dashboardData = useDashboardData();
+  const portfolioData = dashboardData?.portfolio ?? getPortfolioSnapshot();
+  const healthScore = dashboardData?.decision.financialHealthScore ?? 87;
+  const healthStatus = healthScore >= 85 ? "Excellent" : healthScore >= 70 ? "Stable" : "Needs Attention";
+
   return (
     <section className="glass-card rounded-3xl p-7">
 
@@ -51,7 +57,7 @@ export function PortfolioSummary() {
           </h2>
 
           <p className="mt-2 text-sm text-green-400">
-            ▲ {portfolioData.dailyChange}% Today
+            ▲ {portfolioData.dailyChange}% Today • {portfolioData.sourceLabel}
           </p>
         </div>
 
@@ -69,11 +75,11 @@ export function PortfolioSummary() {
             </p>
 
             <p className="text-xl font-semibold">
-              {portfolioData.healthScore}/100
+              {healthScore}/100
             </p>
 
             <p className="text-sm text-green-400">
-              {portfolioData.healthStatus}
+              {healthStatus}
             </p>
           </div>
 

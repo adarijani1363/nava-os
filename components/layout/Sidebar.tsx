@@ -41,7 +41,7 @@ const navigation = [
     href: "/settings",
     icon: Settings,
   },
-];
+] as const;
 
 export function Sidebar() {
   const pathname = usePathname();

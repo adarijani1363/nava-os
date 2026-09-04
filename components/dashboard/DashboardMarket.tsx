@@ -1,42 +1,24 @@
+"use client";
+
 import {
   Bitcoin,
   TrendingUp,
   Coins,
   BarChart3,
 } from "lucide-react";
+import { getMarketSnapshot } from "@/lib/data/dashboardData";
+import { useDashboardData } from "./DashboardDataContext";
 
-const markets = [
-  {
-    name: "Bitcoin",
-    price: "$67,240",
-    change: "+2.4%",
-    icon: Bitcoin,
-    status: "Bullish",
-  },
-  {
-    name: "Ethereum",
-    price: "$3,420",
-    change: "+1.8%",
-    icon: TrendingUp,
-    status: "Positive",
-  },
-  {
-    name: "Gold",
-    price: "$2,450",
-    change: "+0.7%",
-    icon: Coins,
-    status: "Stable",
-  },
-  {
-    name: "NASDAQ",
-    price: "18,520",
-    change: "+1.2%",
-    icon: BarChart3,
-    status: "Growing",
-  },
-];
+const iconMap = {
+  bitcoin: Bitcoin,
+  trend: TrendingUp,
+  gold: Coins,
+  index: BarChart3,
+};
 
 export function DashboardMarket() {
+  const dashboardData = useDashboardData();
+  const markets = (dashboardData?.market ?? getMarketSnapshot()).instruments;
   return (
     <section className="glass-card rounded-3xl p-6">
 
@@ -55,7 +37,7 @@ export function DashboardMarket() {
 
         {markets.map((market) => {
 
-          const Icon = market.icon;
+          const Icon = iconMap[market.icon];
 
           return (
             <div
