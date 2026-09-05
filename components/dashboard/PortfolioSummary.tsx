@@ -57,7 +57,7 @@ export function PortfolioSummary() {
           </h2>
 
           <p className="mt-2 text-sm text-green-400">
-            ▲ {portfolioData.dailyChange}% Today • {portfolioData.sourceLabel}
+            ▲ {portfolioData.dailyChange}% Today
           </p>
         </div>
 

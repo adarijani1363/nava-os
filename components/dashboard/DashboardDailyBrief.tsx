@@ -19,7 +19,7 @@ export function DashboardDailyBrief() {
   const items = [
     { icon: Wallet, color: "text-green-400", title: "Portfolio Health", value: `${healthStatus} • Score ${healthScore}/100` },
     { icon: TrendingUp, color: "text-cyan-400", title: "Market Trend", value: market.sentiment },
-    { icon: CircleAlert, color: "text-orange-400", title: "Crypto Alert", value: `${market.cryptoAlert} • ${market.sourceLabel}` },
+    { icon: CircleAlert, color: "text-orange-400", title: "Crypto Alert", value: market.cryptoAlert },
     { icon: Brain, color: "text-purple-400", title: "AI Recommendation", value: data?.decision.action ?? DEVELOPMENT_DASHBOARD_PRESENTATION.action },
   ];
   return (

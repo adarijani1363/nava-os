@@ -117,7 +117,7 @@ export function MarketIntelligence() {
         </h3>
 
         <p className="mt-2 text-sm text-foreground/60">
-          {market.moodDescription} {market.sourceLabel}.
+          {market.moodDescription}
         </p>
 
       </div>

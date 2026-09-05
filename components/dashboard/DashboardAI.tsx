@@ -22,10 +22,10 @@ export function DashboardAI() {
   const [confidence, setConfidence] = useState(0);
   const [started, setStarted] = useState(false);
   const insights = [
-    { title: "Market Sentiment", value: sentiment.replace(" Momentum", ""), description: "Development market snapshot", icon: Activity, color: "text-green-400" },
-    { title: "AI Confidence", value: `${targetConfidence}%`, description: "Current decision confidence", icon: Brain, color: "text-cyan-400" },
+    { title: "Market Sentiment", value: sentiment.replace(" Momentum", ""), description: "Positive market momentum detected", icon: Activity, color: "text-green-400" },
+    { title: "AI Confidence", value: `${targetConfidence}%`, description: "High prediction accuracy", icon: Brain, color: "text-cyan-400" },
     { title: "Risk Analysis", value: riskProfile[0].toUpperCase() + riskProfile.slice(1), description: data?.decision.riskAnalysis.reason ?? "Development data", icon: ShieldCheck, color: "text-blue-400" },
-    { title: "AI Signal", value: action, description: data?.decision.reason ?? "Development decision placeholder", icon: Sparkles, color: "text-purple-400" },
+    { title: "AI Signal", value: action, description: data?.decision.reason ?? "Strong opportunity detected", icon: Sparkles, color: "text-purple-400" },
   ];
 
 

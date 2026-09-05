@@ -82,10 +82,10 @@ const DEVELOPMENT_MARKET_SNAPSHOT: MarketSnapshot = {
     inflationLevel: "medium",
   },
   instruments: [
-    { id: 1, name: "Bitcoin", symbol: "BTC", price: "$68,240", change: "+2.4%", trend: "up", status: "Bullish", icon: "bitcoin" },
+    { id: 1, name: "Bitcoin", symbol: "BTC", price: "$67,240", change: "+2.4%", trend: "up", status: "Bullish", icon: "bitcoin" },
     { id: 2, name: "Ethereum", symbol: "ETH", price: "$3,420", change: "+1.8%", trend: "up", status: "Positive", icon: "trend" },
-    { id: 3, name: "Gold", symbol: "XAU", price: "$2,340", change: "-0.3%", trend: "down", status: "Stable", icon: "gold" },
-    { id: 4, name: "NASDAQ", symbol: "NDX", price: "18,420", change: "+0.9%", trend: "up", status: "Growing", icon: "index" },
+    { id: 3, name: "Gold", symbol: "XAU", price: "$2,450", change: "+0.7%", trend: "up", status: "Stable", icon: "gold" },
+    { id: 4, name: "NASDAQ", symbol: "NDX", price: "18,520", change: "+1.2%", trend: "up", status: "Growing", icon: "index" },
   ],
   sentiment: "Bullish Momentum",
   moodDescription: "Market conditions remain positive based on current indicators.",

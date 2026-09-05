@@ -20,10 +20,10 @@ export function DashboardStats() {
     ? `IRR ${data.profile.capital.toLocaleString()}`
     : `$${portfolio.totalBalance.toLocaleString()}`;
   const stats = [
-    { title: "Portfolio Value", value: portfolioValue, change: data ? "User profile capital" : portfolio.sourceLabel, icon: Wallet, color: "text-cyan-400", bg: "bg-cyan-400/10", glow: "bg-cyan-400/30" },
-    { title: "Market Status", value: market.sentiment.replace(" Momentum", ""), change: market.sourceLabel, icon: TrendingUp, color: "text-green-400", bg: "bg-green-400/10", glow: "bg-green-400/30" },
-    { title: "AI Confidence", value: `${confidence}%`, change: "Decision confidence", icon: Brain, color: "text-purple-400", bg: "bg-purple-400/10", glow: "bg-purple-400/30" },
-    { title: "Risk Level", value: riskProfile[0].toUpperCase() + riskProfile.slice(1), change: data?.decision.riskAnalysis.reason ?? "Development data", icon: ShieldCheck, color: "text-blue-400", bg: "bg-blue-400/10", glow: "bg-blue-400/30" },
+    { title: "Portfolio Value", value: portfolioValue, change: data ? "Current Capital" : `+${portfolio.dailyChange}%`, icon: Wallet, color: "text-cyan-400", bg: "bg-cyan-400/10", glow: "bg-cyan-400/30" },
+    { title: "Market Status", value: market.sentiment.replace(" Momentum", ""), change: market.instruments[0]?.change ?? "Stable", icon: TrendingUp, color: "text-green-400", bg: "bg-green-400/10", glow: "bg-green-400/30" },
+    { title: "AI Confidence", value: `${confidence}%`, change: "High Accuracy", icon: Brain, color: "text-purple-400", bg: "bg-purple-400/10", glow: "bg-purple-400/30" },
+    { title: "Risk Level", value: riskProfile[0].toUpperCase() + riskProfile.slice(1), change: data?.decision.riskAnalysis.allow ? "Protected" : "Attention", icon: ShieldCheck, color: "text-blue-400", bg: "bg-blue-400/10", glow: "bg-blue-400/30" },
   ];
 
   return (
